@@ -1,0 +1,209 @@
+/* ================================================
+   style.css — Employee CRUD System
+   ================================================ */
+
+/* ── Root Variables ───────────────────────────── */
+:root {
+  --primary:   #1a56db;
+  --primary-d: #1040b0;
+  --accent:    #f59e0b;
+  --bg:        #f0f4ff;
+  --surface:   #ffffff;
+  --border:    #d1dafa;
+  --text:      #1e2a4a;
+  --muted:     #6b7a9e;
+  --danger:    #e02424;
+  --success:   #057a55;
+}
+
+/* ── Base ─────────────────────────────────────── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Sora', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── Topbar ───────────────────────────────────── */
+.topbar {
+  background: var(--primary);
+  color: #fff;
+  padding: 0 2rem;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 12px rgba(26,86,219,.35);
+}
+.topbar-brand { font-size: 1.2rem; font-weight: 700; letter-spacing: -.3px; }
+.topbar-brand i { color: var(--accent); margin-right: 8px; }
+.topbar-sub { font-size: .78rem; opacity: .75; }
+
+/* ── Stat Cards ───────────────────────────────── */
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.2rem 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,.04);
+}
+.stat-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+}
+.stat-icon.blue  { background: #dbeafe; color: var(--primary); }
+.stat-icon.amber { background: #fef3c7; color: #b45309; }
+.stat-icon.green { background: #d1fae5; color: var(--success); }
+.stat-icon.rose  { background: #fee2e2; color: var(--danger); }
+.stat-val { font-size: 1.55rem; font-weight: 700; line-height: 1; }
+.stat-lbl { font-size: .75rem; color: var(--muted); margin-top: 3px; }
+
+/* ── Main Card ────────────────────────────────── */
+.main-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.05);
+}
+.main-card .card-header {
+  background: none;
+  border-bottom: 1px solid var(--border);
+  padding: 1.1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+.card-title { font-size: 1rem; font-weight: 600; }
+
+/* ── Table ────────────────────────────────────── */
+.table thead th {
+  background: #f5f7ff;
+  font-size: .73rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  color: var(--muted);
+  border-bottom: 2px solid var(--border);
+  white-space: nowrap;
+}
+.table tbody tr {
+  transition: background .15s;
+  vertical-align: middle;
+}
+.table tbody tr:hover { background: #f6f8ff; }
+.table td { font-size: .88rem; }
+
+/* ── Department Badge ─────────────────────────── */
+.dept-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: .72rem;
+  font-weight: 600;
+}
+.dept-Engineering { background: #dbeafe; color: #1e40af; }
+.dept-Marketing   { background: #fce7f3; color: #9d174d; }
+.dept-Finance     { background: #d1fae5; color: #065f46; }
+.dept-HR          { background: #fef3c7; color: #92400e; }
+.dept-Operations  { background: #ede9fe; color: #5b21b6; }
+.dept-default     { background: #f3f4f6; color: #374151; }
+
+/* ── Action Buttons ───────────────────────────── */
+.btn-edit, .btn-del {
+  width: 32px; height: 32px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 8px; border: none; cursor: pointer; font-size: .9rem;
+  transition: all .15s;
+}
+.btn-edit { background: #dbeafe; color: var(--primary); }
+.btn-edit:hover { background: var(--primary); color: #fff; }
+.btn-del  { background: #fee2e2; color: var(--danger); }
+.btn-del:hover  { background: var(--danger); color: #fff; }
+
+/* ── Add Button & Search ──────────────────────── */
+.btn-add {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 16px;
+  font-size: .85rem;
+  font-weight: 600;
+  display: inline-flex; align-items: center; gap: 6px;
+  cursor: pointer; transition: background .15s;
+}
+.btn-add:hover { background: var(--primary-d); }
+
+.search-box { position: relative; }
+.search-box i {
+  position: absolute; left: 10px; top: 50%;
+  transform: translateY(-50%); color: var(--muted); pointer-events: none;
+}
+.search-box input {
+  padding-left: 32px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: .85rem;
+  height: 36px;
+}
+.search-box input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(26,86,219,.12);
+}
+
+/* ── Modal ────────────────────────────────────── */
+.modal-header {
+  background: var(--primary);
+  color: #fff;
+  border-radius: 12px 12px 0 0;
+}
+.modal-header .btn-close { filter: invert(1); }
+.modal-title { font-weight: 600; font-size: .95rem; }
+.form-label  { font-size: .82rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.form-control, .form-select {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: .88rem;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(26,86,219,.12);
+}
+.btn-save {
+  background: var(--primary); color: #fff; border: none;
+  border-radius: 8px; padding: 9px 22px; font-weight: 600; font-size: .88rem;
+  cursor: pointer;
+}
+.btn-save:hover { background: var(--primary-d); }
+
+/* ── Toast Notifications ──────────────────────── */
+#toastBox { position: fixed; bottom: 24px; right: 24px; z-index: 9999; }
+.toast-item {
+  display: flex; align-items: center; gap: 10px;
+  background: #1e2a4a; color: #fff;
+  border-radius: 10px; padding: 12px 18px; margin-top: 8px;
+  font-size: .85rem; min-width: 240px; max-width: 340px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.2);
+  animation: slideIn .25s ease;
+}
+.toast-item.success i { color: #34d399; }
+.toast-item.error   i { color: #f87171; }
+@keyframes slideIn {
+  from { transform: translateX(40px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+/* ── Misc ─────────────────────────────────────── */
+#loadingRow td { padding: 2rem; color: var(--muted); }
+.spinner-sm    { width: 18px; height: 18px; }
+.salary-val    { font-weight: 600; color: #065f46; }
+#emptyRow td   { padding: 3rem; color: var(--muted); font-size: .9rem; }
